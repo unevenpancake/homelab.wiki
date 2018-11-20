@@ -17,6 +17,7 @@ Vagrant has an `vagrant ssh-config` command that will build a temporary SSH conf
 Ansible has both common-args and extra-args; the former is for all SSH tools that Ansible uses (SSH,SFTP,SCP) and that latter allows independent targeting of each tool in case there are arguments for SSH or SFTP only.
 
 #### Sample Output of vagrant ssh-config
+```
 Host default
   HostName 192.168.121.250
   User vagrant
@@ -27,3 +28,4 @@ Host default
   IdentityFile /home/eightbitdino/homelab/.vagrant/machines/default/libvirt/private_key
   IdentitiesOnly yes
   LogLevel FATAL
+```

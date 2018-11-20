@@ -10,7 +10,7 @@ Most of Hashicorp's product are static binaries you have to place in your path o
 Vagrant has an `vagrant ssh-config` command that will build a temporary SSH config that most SSH based programs can digest.  Unfortunately, it writes this to STDOUT whereas most programs are looking to read a file.  I've tried using [process substitution](http://tldp.org/LDP/abs/html/process-sub.html) `<(vagrant ssh-config)` and [named pipes](https://www.linuxjournal.com/article/2156) `mkfifo sshconfig; vagrant ssh-config > sshconfig`, but process substitution does not meet the requirements of a "real" file and the named pipe is a cool thought, but gets finicky as you switch between environments.  The easiest solution is just to run `vagrant ssh-config > sshconfig` in the same directory that you placed your Vagrantfile, then `ssh default -F /your/Vagrantfile/dir/sshconfig`  The -F flag changes what SSH config file is being used, and 'default' is the config name of the first box typically.  In a multi-machine configuration, the machines will all have their own names.
 
 #### SSH Config File with SSH
-ssh default -F sshconfig
+`ssh default -F sshconfig`
 
 #### SSH Config File with Ansible
 `ansible -i default, all -m ping --ssh-common-args '-F sshconfig'`  

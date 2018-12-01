@@ -3,4 +3,5 @@ These are proof of concept labs.  Although they work on my machine (and demo god
 
 [Lab 1: Build a machine with Vagrant](lab1)  
 [Lab 2: Build a machine with Packer](lab2)
+[Lab 3: Provision a Packet Host](lab3)
 
